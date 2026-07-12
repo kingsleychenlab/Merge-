@@ -9,41 +9,15 @@ callers, symbols deleted on one side but used on the other, conflicting dependen
 bumps, overlapping configuration edits, and the tests those changes are likely to
 affect.
 
-Merge uses deterministic static analysis with [Tree-sitter](https://tree-sitter.github.io/).
+It uses deterministic static analysis with [Tree-sitter](https://tree-sitter.github.io/).
 It does not run your code, install dependencies, execute tests, call any AI or cloud
-service, or touch your working tree. Every finding is labeled a **risk**, not a
-guaranteed bug, and ships with the exact evidence behind it.
+service, or touch your working tree. Every finding is a **risk**, not a guaranteed
+bug, and ships with the exact evidence behind it.
 
 - ✅ Works locally with **no** API key, database, Docker, or network access
 - ✅ TypeScript, JavaScript, and Python
 - ✅ Text, JSON, Markdown, and **SARIF** (GitHub code scanning) output
-- ✅ Deterministic, explainable scoring — never an unexplained number
 - ✅ Read-only: never modifies your branch, index, or working tree
-
-> Merge is a risk detector, not a proof of correctness. It surfaces things worth a
-> human's attention; it does not claim to fully understand your code.
-
----
-
-## Table of contents
-
-- [Install](#install)
-- [Usage](#usage)
-- [What Merge detects](#what-merge-detects)
-- [Example output](#example-output)
-- [Commands](#commands)
-- [Options](#options)
-- [Exit codes](#exit-codes)
-- [Configuration](#configuration)
-- [GitHub Action](#github-action)
-- [Risk scoring](#risk-scoring)
-- [Supported languages and limitations](#supported-languages-and-limitations)
-- [Programmatic API](#programmatic-api)
-- [How it works](#how-it-works)
-- [Contributing](#contributing)
-- [License](#license)
-
----
 
 ## Install
 
@@ -142,10 +116,8 @@ Every command accepts `--base`, `--head`, `--cwd`, and `--no-color`; see
 | 12  | **Same module modified by both branches** (fallback signal)                                                | `same-module-modified`              |
 
 It also reports **directly and transitively affected tests** and the **changed
-symbols** introduced by the head branch.
-
-See [docs/RULES.md](docs/RULES.md) for a full description and the evidence behind
-each rule.
+symbols** introduced by the head branch. See [docs/RULES.md](docs/RULES.md) for the
+full description and severity/weight of each rule.
 
 ## Example output
 
@@ -185,10 +157,6 @@ Changed files with no detected test:
 - src/checkout.ts
 ```
 
-> **Terminal recording / screenshots:** to capture your own, run
-> `merge analyze --no-color | tee merge.txt`, or record an asciicast with
-> [`asciinema rec`](https://asciinema.org/). Drop the resulting SVG/GIF here.
-
 ## Commands
 
 | Command                 | Description                                                                     |
@@ -215,7 +183,7 @@ Changed files with no detected test:
 | `--cwd <path>`       | Repository directory to analyze.                                                           |
 | `--no-color`         | Disable ANSI colors.                                                                       |
 
-## Exit codes
+### Exit codes
 
 | Code | Meaning                                                                                            |
 | ---- | -------------------------------------------------------------------------------------------------- |
@@ -319,31 +287,6 @@ A ready-to-copy workflow lives in [examples/workflow.yml](examples/workflow.yml)
 
 The action **does not** post pull-request comments unless you set `comment: true`.
 
-## Risk scoring
-
-Each finding contributes a fixed weight. The total maps to an overall risk level,
-and the overall level is never lower than the most severe single finding.
-
-| Finding                                  | Weight | Severity |
-| ---------------------------------------- | :----: | -------- |
-| Textual merge conflict                   |   10   | critical |
-| Same symbol modified by both branches    |   8    | high     |
-| Removed symbol still referenced          |   8    | high     |
-| Dependency removed while still imported  |   8    | high     |
-| Signature changed while a caller changed |   7    | high     |
-| Conflicting dependency versions          |   6    | high     |
-| Shared configuration key modified        |   5    | medium   |
-| Overlapping configuration change         |   5    | medium   |
-| Behavioral overlap (shared state)        |   5    | medium   |
-| Changed code with no detected test       |   3    | medium   |
-| Simultaneous lockfile edits              |   2    | low      |
-| Same module modified by both branches    |   2    | low      |
-
-**Score → risk level:** `0` none · `1–4` low · `5–9` medium · `10–19` high · `20+`
-critical (raised to at least the highest single finding's severity).
-
-Every result shows its evidence. Merge never prints an unexplained score.
-
 ## Supported languages and limitations
 
 Merge analyzes **TypeScript** (`.ts`, `.tsx`, `.mts`, `.cts`), **JavaScript**
@@ -362,49 +305,3 @@ Merge is deliberately conservative:
 - On **shallow clones** with no merge base, three-way analysis is limited — fetch
   full history (`fetch-depth: 0`). `merge doctor` will tell you.
 - Files above a size limit, binary files, and ignored globs are skipped.
-
-## Programmatic API
-
-```ts
-import { GitClient, resolveConfig, analyze, renderReport } from '@kingsleychenlab/merge';
-
-const git = new GitClient(process.cwd());
-const config = resolveConfig(process.cwd(), { base: 'main', head: 'HEAD' });
-const report = await analyze(git, config);
-
-console.log(renderReport(report, 'markdown'));
-console.log(report.risk, report.score, report.findings.length);
-```
-
-The JSON report shape is stable and versioned via `report.schemaVersion`.
-
-## How it works
-
-1. Resolve `base`, `head`, and their **merge base** (`O`).
-2. Diff `O→head` and `O→base` (with rename detection) to learn what each branch
-   changed independently.
-3. Parse changed files at all three revisions with Tree-sitter and extract symbols,
-   signatures, imports, exports, and call sites.
-4. Apply deterministic rules (same-symbol, signature/caller, deleted-symbol,
-   dependency/config, behavioral, textual via `git merge-tree`).
-5. Determine affected tests and uncovered changes.
-6. Score, rank, and render.
-
-See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the module map and data flow.
-
-## Contributing
-
-Contributions are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md). In short:
-
-```bash
-npm install
-npm run build        # build the CLI (dist/)
-npm test             # run the full suite
-npm run lint         # eslint
-npm run typecheck    # tsc --noEmit
-npm run build:action # bundle the GitHub Action (action-dist/)
-```
-
-## License
-
-[MIT](LICENSE) © kingsleychenlab
