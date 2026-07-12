@@ -1,9 +1,9 @@
-import type { ResolvedConfig } from './config.js';
-import type { GitClient } from './git/gitClient.js';
-import { resolveRefs } from './git/refs.js';
-import { diffFiles } from './git/diff.js';
-import { analyzeAt } from './analysis/collect.js';
-import { diffSymbols } from './analysis/symbols.js';
+import type { ResolvedConfig } from '../config.js';
+import type { GitClient } from '../git/gitClient.js';
+import { resolveRefs } from '../git/refs.js';
+import { diffFiles } from '../git/diff.js';
+import { analyzeAt } from '../analysis/collect.js';
+import { diffSymbols } from '../analysis/symbols.js';
 
 export interface ChangedSymbol {
   file: string;

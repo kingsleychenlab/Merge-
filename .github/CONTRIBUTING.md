@@ -38,7 +38,7 @@ npm run format:check && npm run lint && npm run typecheck && npm test
 
 ## Project layout
 
-See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the module map. The layers are
+See [docs/ARCHITECTURE.md](../docs/ARCHITECTURE.md) for the module map. The layers are
 independent — keep parsing, analysis, scoring, and reporting decoupled.
 
 ## Adding a rule
@@ -47,7 +47,7 @@ independent — keep parsing, analysis, scoring, and reporting decoupled.
 2. Register its weight, severity, and help text in `src/analysis/rules.ts`.
 3. Emit findings for it from the appropriate analysis module using
    `createFinding(...)` with a deterministic `keyParts` array.
-4. Document it in [docs/RULES.md](docs/RULES.md) (the heading must equal the rule id
+4. Document it in [docs/RULES.md](../docs/RULES.md) (the heading must equal the rule id
    so the SARIF `helpUri` anchor resolves).
 5. Add unit and/or integration tests.
 
@@ -81,4 +81,4 @@ TypeScript is strict. Prefer small, pure functions and explicit types on module
 boundaries. Prettier and ESLint are the source of truth for formatting and lint.
 
 By contributing you agree that your contributions are licensed under the project's
-[MIT license](LICENSE).
+[MIT license](../LICENSE).

@@ -10,13 +10,15 @@ src/
                     #   changed-symbols, affected-tests
   index.ts          # public library API
   analyze.ts        # orchestrator: wires git + parsing + rules into a report
-  changedSymbols.ts # `merge changed-symbols` implementation
-  doctor.ts         # environment/repository diagnostics
   config.ts         # .merge.yml schema (zod) + resolution
-  templates.ts      # `merge init` config template
   meta.ts           # tool name, schema version, tool version
   errors.ts         # AnalysisError (mapped to exit code 2)
   types.ts          # shared data types == the JSON report schema
+
+  commands/         # CLI subcommand implementations used by cli.ts
+    doctor.ts       # `merge doctor` environment/repository diagnostics
+    changedSymbols.ts # `merge changed-symbols` implementation
+    templates.ts    # `merge init` config template
 
   git/
     gitClient.ts    # read-only simple-git wrapper + captured spawns

@@ -5,15 +5,15 @@ import { fileURLToPath } from 'node:url';
 import { Command, CommanderError, Option } from 'commander';
 import pc from 'picocolors';
 import { analyze } from './analyze.js';
-import { computeChangedSymbols } from './changedSymbols.js';
-import { runDoctor } from './doctor.js';
+import { computeChangedSymbols } from './commands/changedSymbols.js';
+import { runDoctor } from './commands/doctor.js';
 import { resolveConfig, ConfigError, type ConfigOverrides, type ResolvedConfig } from './config.js';
 import { GitClient } from './git/gitClient.js';
 import { AnalysisError } from './errors.js';
 import { RULES } from './analysis/rules.js';
 import { shouldFail } from './analysis/scoring.js';
 import { renderReport, renderSummaryLine, type ReportFormat } from './reports/index.js';
-import { writeMergeConfigTemplate } from './templates.js';
+import { writeMergeConfigTemplate } from './commands/templates.js';
 import { toolVersion } from './meta.js';
 import type { AnalysisReport, Language, RuleId, Severity } from './types.js';
 

@@ -1,7 +1,7 @@
-import { GitClient } from './git/gitClient.js';
-import { findConfigFile, loadConfigFile } from './config.js';
-import { initTreeSitter, loadLanguage } from './parsers/wasm.js';
-import { toolVersion } from './meta.js';
+import { GitClient } from '../git/gitClient.js';
+import { findConfigFile, loadConfigFile } from '../config.js';
+import { initTreeSitter, loadLanguage } from '../parsers/wasm.js';
+import { toolVersion } from '../meta.js';
 
 export interface DoctorCheck {
   name: string;
