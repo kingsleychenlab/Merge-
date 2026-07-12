@@ -6,6 +6,17 @@ All notable changes to this project are documented here. The format is based on
 
 ## [Unreleased]
 
+### Fixed
+
+- Made `merge doctor` load tree-sitter grammars sequentially instead of concurrently,
+  removing a rare race that could intermittently fail CI on the grammar check.
+
+### Security
+
+- Upgraded `vitest`/`@vitest/coverage-v8` to v4 and pinned `undici` to `^6.27.0` (via
+  an override on the `@actions/*` dependency chain), resolving all reported npm audit
+  advisories (0 vulnerabilities).
+
 ## [0.1.0] - 2026-07-11
 
 Initial release.

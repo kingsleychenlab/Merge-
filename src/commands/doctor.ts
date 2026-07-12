@@ -72,15 +72,13 @@ export async function runDoctor(cwd: string): Promise<DoctorResult> {
     });
   }
 
-  // Tree-sitter grammars.
+  // Tree-sitter grammars. Load sequentially: concurrent WASM instantiation can
+  // race under load, and this path is not performance-sensitive.
   try {
     await initTreeSitter();
-    await Promise.all([
-      loadLanguage('typescript'),
-      loadLanguage('tsx'),
-      loadLanguage('javascript'),
-      loadLanguage('python'),
-    ]);
+    for (const grammar of ['typescript', 'tsx', 'javascript', 'python'] as const) {
+      await loadLanguage(grammar);
+    }
     checks.push({
       name: 'Tree-sitter grammars',
       ok: true,
