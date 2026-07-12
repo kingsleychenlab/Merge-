@@ -1,0 +1,92 @@
+{
+  "name": "@kingsleychenlab/merge",
+  "version": "0.1.0",
+  "description": "Analyze a branch or pull request for hidden semantic merge conflicts, affected tests, and merge risk before you merge.",
+  "keywords": [
+    "merge",
+    "conflict",
+    "semantic-conflict",
+    "code-review",
+    "static-analysis",
+    "tree-sitter",
+    "git",
+    "pull-request",
+    "github-action",
+    "sarif"
+  ],
+  "license": "MIT",
+  "author": "kingsleychenlab",
+  "homepage": "https://github.com/kingsleychenlab/merge#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kingsleychenlab/merge.git"
+  },
+  "bugs": {
+    "url": "https://github.com/kingsleychenlab/merge/issues"
+  },
+  "type": "module",
+  "bin": {
+    "merge": "dist/cli.js"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && node scripts/finalize-build.mjs",
+    "build:action": "node scripts/build-action.mjs",
+    "dev": "tsx src/cli.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . --max-warnings 0",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write \"**/*.{ts,mjs,json,md,yml,yaml}\"",
+    "format:check": "prettier --check \"**/*.{ts,mjs,json,md,yml,yaml}\"",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "prepublishOnly": "npm run build",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "@actions/core": "^1.11.1",
+    "@actions/github": "^6.0.0",
+    "commander": "^12.1.0",
+    "picocolors": "^1.1.1",
+    "simple-git": "^3.36.0",
+    "tree-sitter-wasms": "^0.1.13",
+    "web-tree-sitter": "^0.25.10",
+    "yaml": "^2.6.1",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@typescript-eslint/eslint-plugin": "^8.18.0",
+    "@typescript-eslint/parser": "^8.18.0",
+    "@vitest/coverage-v8": "^2.1.8",
+    "esbuild": "^0.24.0",
+    "eslint": "^8.57.1",
+    "eslint-config-prettier": "^9.1.0",
+    "prettier": "^3.4.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  },
+  "allowScripts": {
+    "esbuild@0.28.1": true,
+    "esbuild@0.21.5": true,
+    "esbuild@0.24.2": true
+  }
+}

@@ -1,0 +1,38 @@
+# Example Merge configuration (.merge.yml)
+# Copy to your repository root and adjust. Unknown keys are rejected.
+# Docs: https://github.com/kingsleychenlab/merge#configuration
+
+# Default base branch to compare against.
+base: main
+
+# Fail the CLI/Action when a finding at or above this severity exists.
+# One of: low | medium | high | critical
+fail-on: high
+
+# Languages to analyze at the symbol level.
+languages:
+  - typescript
+  - javascript
+  - python
+
+# Globs to ignore (merged on top of Merge's built-in defaults such as
+# node_modules/**, dist/**, and **/*.d.ts).
+ignore:
+  - dist/**
+  - build/**
+  - generated/**
+  - vendor/**
+
+# Globs that identify test files (used for affected-test detection).
+test-patterns:
+  - '**/*.test.ts'
+  - '**/*.test.tsx'
+  - '**/*.spec.ts'
+  - '**/*.test.js'
+  - '**/*.spec.js'
+  - 'tests/**/*.py'
+  - '**/test_*.py'
+  - '**/*_test.py'
+
+# Maximum depth for transitive dependency traversal in test-impact analysis.
+max-dependency-depth: 4

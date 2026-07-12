@@ -1,0 +1,56 @@
+name: 'Merge Risk Analysis'
+description: 'Detect hidden semantic merge conflicts, affected tests, and merge risk before you merge a branch or pull request.'
+author: 'kingsleychenlab'
+branding:
+  icon: 'git-merge'
+  color: 'purple'
+
+inputs:
+  base:
+    description: 'Base revision to merge into. Defaults to the pull request base, or HEAD~1 for pushes.'
+    required: false
+    default: ''
+  head:
+    description: 'Head revision being merged. Defaults to the pull request head, or the current commit.'
+    required: false
+    default: ''
+  fail-on:
+    description: 'Fail the job when a finding at or above this severity exists (low | medium | high | critical).'
+    required: false
+    default: 'high'
+  languages:
+    description: 'Comma-separated languages to analyze (typescript, javascript, python).'
+    required: false
+    default: ''
+  max-depth:
+    description: 'Maximum dependency traversal depth for test-impact analysis.'
+    required: false
+    default: ''
+  comment:
+    description: 'Post (or update) a pull request comment with the report. Disabled by default.'
+    required: false
+    default: 'false'
+  github-token:
+    description: 'Token used to post the PR comment when comment is enabled.'
+    required: false
+    default: ${{ github.token }}
+  working-directory:
+    description: 'Directory containing the Git repository to analyze.'
+    required: false
+    default: '.'
+
+outputs:
+  risk:
+    description: 'Overall risk level (none | low | medium | high | critical).'
+  score:
+    description: 'Aggregate risk score.'
+  findings-count:
+    description: 'Number of findings.'
+  report-json:
+    description: 'Path to the written JSON report.'
+  sarif:
+    description: 'Path to the written SARIF report.'
+
+runs:
+  using: 'node20'
+  main: 'action-dist/index.js'

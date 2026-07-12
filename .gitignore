@@ -1,0 +1,9 @@
+node_modules/
+dist/
+coverage/
+*.log
+.DS_Store
+.merge-tmp/
+*.tsbuildinfo
+
+# Build output for the Action is committed intentionally; see action-dist/ below.
